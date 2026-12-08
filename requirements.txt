@@ -1,0 +1,8 @@
+streamlit
+pandas
+numpy
+scikit-learn
+Sastrawi
+torch
+transformers
+jinja2
