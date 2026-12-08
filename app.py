@@ -291,6 +291,9 @@ def basic_clean(text):
 # 6. MEMUAT INDOBERT
 # =====================================================
 
+BERT_REPO = "rifdahhanun/indobert-sentimen-kurmer"   # model di Hugging Face
+
+
 @st.cache_resource
 def load_bert():
 
@@ -299,19 +302,13 @@ def load_bert():
         AutoModelForSequenceClassification
     )
 
-    bert_dir = ART / "indobert"
+    # Pakai folder lokal kalau ada (saat dijalankan di laptop),
+    # kalau tidak ada (saat online) unduh dari Hugging Face.
+    local_dir = ART / "indobert"
+    source = str(local_dir) if local_dir.exists() else BERT_REPO
 
-    if not bert_dir.exists():
-        raise FileNotFoundError(
-            "Folder artifacts/indobert tidak ditemukan."
-        )
-
-    tokenizer = AutoTokenizer.from_pretrained(str(bert_dir))
-
-    model = AutoModelForSequenceClassification.from_pretrained(
-        str(bert_dir)
-    )
-
+    tokenizer = AutoTokenizer.from_pretrained(source)
+    model = AutoModelForSequenceClassification.from_pretrained(source)
     model.eval()
 
     return tokenizer, model
